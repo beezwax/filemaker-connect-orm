@@ -1,0 +1,12 @@
+{
+  "name": "filemaker-connect-orm",
+  "version": "1.0.0",
+  "description": "A wrapper around the FileMaker Data API to more closely resemble an ORM like Sequelize",
+  "main": "index.js",
+  "type": "module",
+  "types": "types.d.ts",
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "pluralize": "^8.0.0"
+  }
+}
