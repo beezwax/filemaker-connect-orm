@@ -75,6 +75,14 @@ export default class Model {
     Object.entries(this.fullAttributes).forEach(([key, { field, get }]) => {
       if (typeof data[field] !== 'undefined') {
         mapped[key] = get(data[field]);
+      } else if (typeof data[`${field}(1)`] !== 'undefined') {
+        let i = 1;
+        const val = []
+        while(typeof data[`${field}(${i})`] !== 'undefined') {
+          val[i - 1] = data[`${field}(${i})`];
+          i++;
+        }
+        mapped[key] = get(val);
       }
     });
 
