@@ -179,7 +179,7 @@ export default class Model {
     return this.instantiateFromFmData(record);
   }
 
-  static async findAll(options = {}) {
+  static async findAllWithInfo(options = {}) {
     const {
       layout = this.layout,
       limit,
@@ -196,7 +196,7 @@ export default class Model {
       ...mapQuery({ value: where, model: this }),
       ...mapQuery({ value: whereNot, model: this }).map(q => ({ ...q, omit: 'true' })),
     ];
-    const data = await this.filemakerConnection.findAll({
+    const { data, dataInfo } = await this.filemakerConnection.findAll({
       ...otherOptions,
       layout,
       limit,
@@ -207,13 +207,20 @@ export default class Model {
       ...(typeof timeout !== 'undefined' && { timeout }),
     });
 
-    return data.map(row  => {
+    const mapped = data.map(row  => {
       const instance = this.instantiateFromFmData(row);
       if (raw) {
         return instance.toJSON();
       }
       return instance;
     });
+
+    return { info: dataInfo, data: mapped };
+  }
+
+  static async findAll(options) {
+    const { data } = await this.findAllWithInfo(options);
+    return data;
   }
 
   static async findOne(options) {

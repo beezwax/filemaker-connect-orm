@@ -12,6 +12,25 @@ interface IFileMakerResponseRow {
   modId: string;
 }
 
+interface IFindAllParams {
+  layout?: string;
+  limit?: number;
+  offset?: number;
+  rejectOnEmpty?: boolean;
+  query?: object[];
+  sort?: Array<[string, "asc" | "desc"]>;
+  timeout?: number;
+}
+
+interface IDataInfo {
+  database: string;
+  layout: string;
+  table: string;
+  totalRecordCount: number;
+  foundCount: number;
+  returnedCount: number;
+}
+
 interface IFilemakerConnection {
   create(params: {
     layout: string;
@@ -29,15 +48,8 @@ interface IFilemakerConnection {
     recordId: number;
     layout: string;
   }): Promise<IFileMakerResponseRow>;
-  findAll(params: {
-    layout?: string;
-    limit?: number;
-    offset?: number;
-    rejectOnEmpty?: boolean;
-    query?: object[];
-    sort?: Array<[string, "asc" | "desc"]>;
-    timeout?: number;
-  }): Promise<IFileMakerResponseRow[]>;
+  findAll(params: IFindAllParams): Promise<IFileMakerResponseRow[]>;
+  findAllWithDataInfo(params: IFindAllParams): Promise<{ data: IFileMakerResponseRow[], info: IDataInfo }>;
   runScript(params: {
     layout: string;
     script: string;
@@ -86,6 +98,7 @@ interface IERRORS {
 
 declare module "filemaker-connect-orm" {
   export interface IFindParams {
+    includeInfo?: boolean;
     layout?: string;
     limit?: number;
     offset?: number;

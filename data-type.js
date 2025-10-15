@@ -16,7 +16,7 @@ export const DataTypes = {
     return new DataType({
       name: 'ARRAY',
       get(v) {
-        return v.split(/[\r\n]+/).map(row => Type.get(row));
+        return v.split(/[\r\n]+/).map(row => Type.get(row)).filter(v => v !== '');
         },
       set(v) {
         return v.map(row => Type.set(row)).join('\n');
