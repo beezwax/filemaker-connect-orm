@@ -6,7 +6,7 @@
   "type": "module",
   "types": "types.d.ts",
   "dependencies": {
-    "lodash": "^4.17.21",
+    "lodash": "^4.18.1",
     "pluralize": "^8.0.0"
   }
 }
